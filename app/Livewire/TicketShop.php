@@ -25,7 +25,7 @@ use Livewire\WithPagination;
 use Throwable;
 
 #[Layout('layouts::public')]
-#[Title('Boletos de la Lotería Nacional')]
+#[Title('La Cuarta Rifa')]
 class TicketShop extends Component
 {
     use WithFileUploads;
