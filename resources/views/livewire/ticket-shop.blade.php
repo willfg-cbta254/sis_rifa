@@ -684,7 +684,7 @@
     @endif
 
     <flux:modal wire:model="showPurchaseSuccess" class="max-w-md">
-        <div x-data="{ closing: false }" x-init="setTimeout(() => $wire.call('closePurchaseSuccess'), 5000)">
+        <div x-data="{ closing: false }" x-init="setTimeout(() => $wire.call('closePurchaseSuccess'), 10000)">
             <div class="py-4 text-center">
                 <div class="mx-auto mb-4 flex size-16 items-center justify-center rounded-full bg-green-100 dark:bg-green-900/30">
                     <svg class="size-8 text-green-600 dark:text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -697,6 +697,11 @@
                 <flux:text class="text-zinc-600 dark:text-zinc-400">
                     {{ $purchaseSuccessMessage }}
                 </flux:text>
+                <flux:callout variant="warning" icon="chat-bubble-left-right" class="mt-5 text-left">
+                    <flux:callout.text class="font-semibold">
+                        Espera un mensaje de WhatsApp confirmando la recepción del pago en máximo 48 hrs.
+                    </flux:callout.text>
+                </flux:callout>
                 <flux:button wire:click="closePurchaseSuccess" class="mt-6 rounded-full bg-emerald-600 px-6 py-2 text-sm font-medium text-white hover:bg-emerald-700">
                     Entendido
                 </flux:button>

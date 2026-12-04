@@ -104,6 +104,8 @@ it('registers one paid ticket with the customer and payment details', function (
         ->assertHasNoErrors('phone')
         ->assertHasNoErrors('state')
         ->assertSet('showCheckout', false)
+        ->assertSet('showPurchaseSuccess', true)
+        ->assertSee('Espera un mensaje de WhatsApp confirmando la recepción del pago en máximo 48 hrs.')
         ->assertSet('selectedTicketIds', []);
 
     $purchase = Purchase::query()->firstOrFail();
