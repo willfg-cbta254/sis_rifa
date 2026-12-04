@@ -21,7 +21,7 @@ it('shows paid customers, ticket numbers, and payment totals', function () {
 
     [$firstTicket, $secondTicket] = $raffle->tickets()->orderBy('number')->get()->all();
 
-    app(PurchaseTicket::class)->handle(
+    $firstPurchase = app(PurchaseTicket::class)->handle(
         $raffle,
         $firstTicket,
         [
@@ -32,7 +32,7 @@ it('shows paid customers, ticket numbers, and payment totals', function () {
         ],
         PaymentMethod::CreditCard,
     );
-    app(PurchaseTicket::class)->handle(
+    $secondPurchase = app(PurchaseTicket::class)->handle(
         $raffle,
         $secondTicket,
         [
@@ -51,15 +51,22 @@ it('shows paid customers, ticket numbers, and payment totals', function () {
         ->assertStatus(200)
         ->assertSee('Ana Torres')
         ->assertSee('Carlos Ruiz')
+        ->assertSee('Ver 1')
+        ->assertDontSee('00001')
+        ->call('openTicketsModal', $firstPurchase->id)
         ->assertSee('00001')
+        ->call('closeTicketsModal')
+        ->assertDontSee('00001')
+        ->call('openTicketsModal', $secondPurchase->id)
         ->assertSee('00002')
+        ->assertDontSee('00001')
         ->assertSee('Tarjeta de crédito')
         ->assertSee('Tarjeta de débito')
         ->assertSee('$200.00 MXN')
         ->assertSee('2 boletos vendidos');
 });
 
-it('lists purchased ticket numbers in groups of ten', function () {
+it('shows purchased ticket numbers in a paginated modal', function () {
     $raffle = Raffle::factory()->create([
         'ticket_count' => 12,
         'ticket_price' => '100.00',
@@ -67,7 +74,7 @@ it('lists purchased ticket numbers in groups of ten', function () {
     ]);
     app(SyncRaffleTickets::class)->handle($raffle);
 
-    app(PurchaseTickets::class)->handle(
+    $purchase = app(PurchaseTickets::class)->handle(
         $raffle,
         $raffle->tickets()->orderBy('number')->pluck('id')->all(),
         [
@@ -84,9 +91,26 @@ it('lists purchased ticket numbers in groups of ten', function () {
     Livewire::actingAs($admin)
         ->test(SalesReport::class)
         ->assertSee('Cliente con doce boletos')
-        ->assertSee('00001, 00002, 00003, 00004, 00005, 00006, 00007, 00008, 00009, 00010')
-        ->assertSee('00011, 00012')
-        ->assertDontSee('00001, 00002, 00003, 00004, 00005, 00006, 00007, 00008, 00009, 00010, 00011, 00012');
+        ->assertSee('Ver 12')
+        ->assertDontSee('00001')
+        ->call('openTicketsModal', $purchase->id)
+        ->assertSet('showTicketsModal', true)
+        ->assertSee('Página 1 de 2')
+        ->assertSee('00001')
+        ->assertSee('00010')
+        ->assertDontSee('00011')
+        ->assertDontSee('00012')
+        ->call('nextTicketPage')
+        ->assertSee('Página 2 de 2')
+        ->assertSee('00011')
+        ->assertSee('00012')
+        ->assertDontSee('00001')
+        ->call('previousTicketPage')
+        ->assertSee('Página 1 de 2')
+        ->assertSee('00001')
+        ->call('closeTicketsModal')
+        ->assertSet('showTicketsModal', false)
+        ->assertDontSee('00011');
 });
 
 it('filters purchases by payment method', function () {

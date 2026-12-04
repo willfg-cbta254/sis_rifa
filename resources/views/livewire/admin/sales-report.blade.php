@@ -55,7 +55,6 @@
                 <flux:table.column>Rifa</flux:table.column>
                 <flux:table.column>Método de pago</flux:table.column>
                 <flux:table.column>Boletos</flux:table.column>
-                <flux:table.column>Números</flux:table.column>
                 <flux:table.column>Comprobante</flux:table.column>
                 <flux:table.column>Monto</flux:table.column>
                 <flux:table.column>Fecha de pago</flux:table.column>
@@ -75,13 +74,14 @@
                                 {{ $purchase->payment_method->label() }}
                             </flux:badge>
                         </flux:table.cell>
-                        <flux:table.cell class="tabular-nums">{{ $purchase->tickets_count }}</flux:table.cell>
-                        <flux:table.cell class="font-mono text-xs">
-                            <div class="grid gap-1">
-                                @foreach ($purchase->tickets->sortBy('number')->pluck('number')->chunk(10) as $ticketNumbers)
-                                    <div class="whitespace-nowrap">{{ $ticketNumbers->join(', ') }}</div>
-                                @endforeach
-                            </div>
+                        <flux:table.cell class="tabular-nums">
+                            <button
+                                type="button"
+                                wire:click="openTicketsModal({{ $purchase->id }})"
+                                class="inline-flex items-center justify-center whitespace-nowrap rounded-lg px-2.5 py-1.5 text-xs font-semibold ring-1 ring-inset transition {{ $purchase->raffle->theme()->softButton() }}"
+                            >
+                                Ver {{ $purchase->tickets_count }}
+                            </button>
                         </flux:table.cell>
                         <flux:table.cell class="whitespace-nowrap">
                             @if ($purchase->payment_receipt_path !== null)
@@ -102,10 +102,71 @@
                     </flux:table.row>
                 @empty
                     <flux:table.row>
-                        <flux:table.cell colspan="9">No hay pagos registrados con los filtros seleccionados.</flux:table.cell>
+                        <flux:table.cell colspan="8">No hay pagos registrados con los filtros seleccionados.</flux:table.cell>
                     </flux:table.row>
                 @endforelse
             </flux:table.rows>
         </flux:table>
     </flux:card>
+
+    <flux:modal wire:model="showTicketsModal" class="max-w-xl">
+        @if ($ticketsPurchase !== null)
+            <div class="grid gap-6">
+                <div class="grid gap-1">
+                    <flux:heading size="lg">Números de boletos</flux:heading>
+                    <flux:text>
+                        {{ $ticketsPurchase->customer->full_name }} · {{ $ticketsPurchase->raffle->name }}
+                    </flux:text>
+                    <flux:text>
+                        {{ $ticketTotal }} {{ $ticketTotal === 1 ? 'boleto comprado' : 'boletos comprados' }}
+                    </flux:text>
+                </div>
+
+                @if ($ticketNumbers->isNotEmpty())
+                    <div class="grid grid-cols-2 gap-2 sm:grid-cols-5">
+                        @foreach ($ticketNumbers as $ticketNumber)
+                            <div
+                                wire:key="ticket-number-{{ $ticketPage }}-{{ $loop->index }}-{{ $ticketNumber }}"
+                                class="rounded-lg border border-zinc-200 px-3 py-2 text-center font-mono text-sm font-semibold tabular-nums dark:border-zinc-700"
+                            >
+                                {{ $ticketNumber }}
+                            </div>
+                        @endforeach
+                    </div>
+                @else
+                    <flux:text>Esta compra no tiene boletos registrados.</flux:text>
+                @endif
+
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <flux:text>Página {{ $ticketPage }} de {{ $ticketPageCount }}</flux:text>
+
+                    <div class="flex gap-2">
+                        <flux:button
+                            type="button"
+                            size="sm"
+                            variant="outline"
+                            wire:click="previousTicketPage"
+                            :disabled="$ticketPage <= 1"
+                        >
+                            Anterior
+                        </flux:button>
+
+                        <flux:button
+                            type="button"
+                            size="sm"
+                            variant="outline"
+                            wire:click="nextTicketPage"
+                            :disabled="$ticketPage >= $ticketPageCount"
+                        >
+                            Siguiente
+                        </flux:button>
+                    </div>
+                </div>
+
+                <div class="flex justify-end">
+                    <flux:button type="button" wire:click="closeTicketsModal">Cerrar</flux:button>
+                </div>
+            </div>
+        @endif
+    </flux:modal>
 </div>
