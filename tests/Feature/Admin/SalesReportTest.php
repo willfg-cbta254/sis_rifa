@@ -1,6 +1,7 @@
 <?php
 
 use App\Actions\PurchaseTicket;
+use App\Actions\PurchaseTickets;
 use App\Actions\SyncRaffleTickets;
 use App\CustomerState;
 use App\Livewire\Admin\SalesReport;
@@ -56,6 +57,36 @@ it('shows paid customers, ticket numbers, and payment totals', function () {
         ->assertSee('Tarjeta de débito')
         ->assertSee('$200.00 MXN')
         ->assertSee('2 boletos vendidos');
+});
+
+it('lists purchased ticket numbers in groups of ten', function () {
+    $raffle = Raffle::factory()->create([
+        'ticket_count' => 12,
+        'ticket_price' => '100.00',
+        'is_active' => true,
+    ]);
+    app(SyncRaffleTickets::class)->handle($raffle);
+
+    app(PurchaseTickets::class)->handle(
+        $raffle,
+        $raffle->tickets()->orderBy('number')->pluck('id')->all(),
+        [
+            'full_name' => 'Cliente con doce boletos',
+            'address' => 'Calle 1',
+            'phone' => '5512345678',
+            'state' => CustomerState::Jalisco->value,
+        ],
+        PaymentMethod::CreditCard,
+    );
+
+    $admin = User::factory()->admin()->create();
+
+    Livewire::actingAs($admin)
+        ->test(SalesReport::class)
+        ->assertSee('Cliente con doce boletos')
+        ->assertSee('00001, 00002, 00003, 00004, 00005, 00006, 00007, 00008, 00009, 00010')
+        ->assertSee('00011, 00012')
+        ->assertDontSee('00001, 00002, 00003, 00004, 00005, 00006, 00007, 00008, 00009, 00010, 00011, 00012');
 });
 
 it('filters purchases by payment method', function () {

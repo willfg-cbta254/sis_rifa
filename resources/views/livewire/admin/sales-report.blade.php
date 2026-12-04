@@ -76,7 +76,13 @@
                             </flux:badge>
                         </flux:table.cell>
                         <flux:table.cell class="tabular-nums">{{ $purchase->tickets_count }}</flux:table.cell>
-                        <flux:table.cell class="font-mono text-xs">{{ $purchase->tickets->pluck('number')->join(', ') }}</flux:table.cell>
+                        <flux:table.cell class="font-mono text-xs">
+                            <div class="grid gap-1">
+                                @foreach ($purchase->tickets->sortBy('number')->pluck('number')->chunk(10) as $ticketNumbers)
+                                    <div class="whitespace-nowrap">{{ $ticketNumbers->join(', ') }}</div>
+                                @endforeach
+                            </div>
+                        </flux:table.cell>
                         <flux:table.cell class="whitespace-nowrap">
                             @if ($purchase->payment_receipt_path !== null)
                                 <a
