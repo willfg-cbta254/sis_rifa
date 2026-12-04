@@ -10,7 +10,7 @@
                 <span class="flex items-start gap-2">
                     <svg class="mt-0.5 size-4 shrink-0 text-yellow-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 3 4.5 6v6c0 4.4 3.1 7.9 7.5 9 4.4-1.1 7.5-4.6 7.5-9V6L12 3Z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="m9 12 2.2 2.2L15.5 10"/></svg>
                     <span>
-                        Por favor, <a href="{{ route('aviso-privacidad') }}" class="font-semibold text-red-600 underline-offset-2 hover:underline dark:text-red-400" target="_blank">revisa nuestro aviso de privacidad</a> y el <a href="{{ route('aviso-datos') }}" class="font-semibold text-red-600 underline-offset-2 hover:underline dark:text-red-400" target="_blank">manejo de tus datos</a>.
+                        Por favor, <a href="{{ route('aviso-privacidad') }}" class="font-semibold {{ $theme->accent() }} underline-offset-2 hover:underline" target="_blank">revisa nuestro aviso de privacidad</a> y el <a href="{{ route('aviso-datos') }}" class="font-semibold {{ $theme->accent() }} underline-offset-2 hover:underline" target="_blank">manejo de tus datos</a>.
                     </span>
                 </span>
 
@@ -31,7 +31,7 @@
             <flux:callout.text>El administrador aún no ha activado ningún sorteo. Vuelve pronto para elegir tus números.</flux:callout.text>
         </flux:callout>
     @else
-        <section id="inicio" class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-red-700 via-red-600 to-rose-600 text-white shadow-xl shadow-red-900/10">
+        <section id="inicio" class="relative overflow-hidden rounded-3xl bg-gradient-to-br {{ $theme->heroGradient() }} text-white shadow-xl {{ $theme->heroShadow() }}">
             <div class="pointer-events-none absolute -right-24 -top-24 size-72 rounded-full bg-white/10 blur-3xl" aria-hidden="true"></div>
             <div class="pointer-events-none absolute -bottom-32 -left-16 size-80 rounded-full bg-black/10 blur-3xl" aria-hidden="true"></div>
             <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.16),transparent_45%)]" aria-hidden="true"></div>
@@ -97,7 +97,7 @@
                             <span class="font-semibold text-white/80">{{ $soldPercentage }}% vendido</span>
                         </div>
                         <div class="h-3 overflow-hidden rounded-full bg-black/20 ring-1 ring-inset ring-white/10" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ $soldPercentage }}" aria-label="Porcentaje de boletos vendidos">
-                            <div class="h-full rounded-full bg-gradient-to-r from-white to-rose-100 transition-all" style="width: {{ min(100, $soldPercentage) }}%"></div>
+                            <div class="h-full rounded-full bg-gradient-to-r from-white {{ $theme->progress() }} transition-all" style="width: {{ min(100, $soldPercentage) }}%"></div>
                         </div>
                         <p class="text-xs font-medium text-white/70">
                             {{ number_format($soldTicketCount) }} {{ $soldTicketCount === 1 ? 'vendido' : 'vendidos' }} de {{ number_format($selectedRaffle->ticket_count) }} boletos.
@@ -142,12 +142,12 @@
 
                     <div class="flex flex-wrap gap-3">
                         @if ($canBuyTickets)
-                            <a href="#boletos" class="inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-extrabold text-red-700 shadow-lg shadow-red-950/20 transition hover:-translate-y-0.5 hover:bg-rose-50">
+                            <a href="#boletos" class="inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-extrabold {{ $theme->heroButton() }} shadow-lg transition hover:-translate-y-0.5">
                                 Elegir mis números
                                 <svg class="size-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg>
                             </a>
                         @elseif ($winner !== null)
-                            <a href="#resultado" class="inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-extrabold text-red-700 shadow-lg shadow-red-950/20 transition hover:-translate-y-0.5 hover:bg-rose-50">
+                            <a href="#resultado" class="inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-extrabold {{ $theme->heroButton() }} shadow-lg transition hover:-translate-y-0.5">
                                 Ver número ganador
                                 <svg class="size-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg>
                             </a>
@@ -161,7 +161,7 @@
 
                 <div class="grid gap-3">
                     @if (! empty($prizeImages))
-                        <div class="overflow-hidden rounded-2xl border border-white/20 bg-white/10 shadow-2xl shadow-red-950/30">
+                        <div class="overflow-hidden rounded-2xl border border-white/20 bg-white/10 shadow-2xl {{ $theme->heroCardShadowStrong() }}">
                             <img
                                 src="{{ $prizeImages[0] }}"
                                 alt="Premio: {{ $selectedRaffle->prize }}"
@@ -183,7 +183,7 @@
                             </div>
                         @endif
                     @else
-                        <div class="grid min-h-64 place-items-center rounded-2xl border border-white/20 bg-white/10 p-8 text-center shadow-2xl shadow-red-950/20">
+                        <div class="grid min-h-64 place-items-center rounded-2xl border border-white/20 bg-white/10 p-8 text-center shadow-2xl {{ $theme->heroCardShadow() }}">
                             <div class="grid justify-items-center gap-3">
                                 <span class="grid size-16 place-items-center rounded-full bg-white/15 ring-1 ring-inset ring-white/25">
                                     <svg class="size-8" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 18.75h-9m9 0a3 3 0 013 3h-15a3 3 0 013-3m9 0v-3.375c0-.621-.503-1.125-1.125-1.125h-.871M7.5 18.75v-3.375c0-.621.504-1.125 1.125-1.125h.872m5.007 0H9.497m5.007 0a7.454 7.454 0 01-.982-3.172M9.497 14.25a7.454 7.454 0 00.981-3.172M5.25 4.236c-.982.143-1.954.317-2.916.52A6.003 6.003 0 007.73 9.728M5.25 4.236V4.5c0 2.108.966 3.99 2.48 5.228M5.25 4.236V2.721C7.456 2.41 9.71 2.25 12 2.25c2.291 0 4.545.16 6.75.47v1.516M7.73 9.728a6.726 6.726 0 002.748 1.35m8.272-6.842V4.5c0 2.108-.966 3.99-2.48 5.228m2.48-5.492a46.32 46.32 0 012.916.52 6.003 6.003 0 01-5.395 4.972m0 0a6.726 6.726 0 01-2.749 1.35m0 0a6.772 6.772 0 01-3.044 0"/></svg>
@@ -245,7 +245,7 @@
                                     Disponible
                                 </span>
                                 <span class="flex items-center gap-1.5">
-                                    <span class="size-3 rounded border border-red-500 bg-red-50 dark:bg-red-950"></span>
+                                    <span class="size-3 rounded border {{ $theme->legend() }}"></span>
                                     Seleccionado
                                 </span>
                                 <span class="flex items-center gap-1.5">
@@ -317,7 +317,7 @@
                                     @php
                                         $ticketClasses = ['flex h-14 items-center justify-center rounded-xl border font-mono text-sm font-bold transition sm:h-16 sm:text-base'];
                                         if (in_array($ticket->id, $selectedTicketIds, true)) {
-                                            $ticketClasses[] = 'border-red-400 bg-red-50 text-red-700 ring-2 ring-red-500 ring-offset-1 hover:border-red-500 hover:bg-red-100 dark:border-red-700 dark:bg-red-950 dark:text-red-200 dark:ring-offset-zinc-900';
+                                            $ticketClasses[] = $theme->selectedTicket();
                                         } elseif (! $ticket->isSold()) {
                                             if (in_array($ticket->id, $isReservedByMe, true)) {
                                                 $ticketClasses[] = 'border-amber-300 bg-amber-50 text-amber-700 hover:border-amber-500 hover:bg-amber-100 dark:border-amber-800 dark:bg-zinc-950 dark:text-amber-300';
@@ -368,7 +368,7 @@
                         @else
                             <div class="flex flex-wrap gap-1.5">
                                 @foreach ($selectedNumbers as $number)
-                                    <span wire:key="selected-number-{{ $number }}" class="rounded-lg bg-red-50 px-2 py-1 font-mono text-xs font-bold text-red-700 ring-1 ring-inset ring-red-200 dark:bg-red-950 dark:text-red-200 dark:ring-red-800">{{ $number }}</span>
+                                    <span wire:key="selected-number-{{ $number }}" class="rounded-lg {{ $theme->softBadge() }} px-2 py-1 font-mono text-xs font-bold ring-1 ring-inset">{{ $number }}</span>
                                 @endforeach
                             </div>
 
@@ -391,11 +391,11 @@
 
                                 <div class="flex justify-between gap-4 border-t border-zinc-200 pt-3 dark:border-zinc-700">
                                     <dt class="font-bold text-zinc-600 dark:text-zinc-300">Total a pagar</dt>
-                                    <dd class="text-lg font-extrabold tabular-nums text-red-600 dark:text-red-400">${{ number_format($total, 2) }} MXN</dd>
+                                    <dd class="text-lg font-extrabold tabular-nums {{ $theme->accent() }}">${{ number_format($total, 2) }} MXN</dd>
                                 </div>
                             </dl>
 
-                            <flux:button wire:click="openCheckout" class="w-full rounded-full bg-gradient-to-r from-red-600 to-rose-600 px-4 py-3 text-sm font-extrabold text-white shadow-md shadow-red-600/25 transition hover:from-red-700 hover:to-rose-700">
+                            <flux:button wire:click="openCheckout" class="w-full rounded-full bg-gradient-to-r {{ $theme->cta() }} px-4 py-3 text-sm font-extrabold text-white shadow-md transition">
                                 Continuar con la compra
                             </flux:button>
                         @endif
@@ -421,7 +421,7 @@
                                                 @endif
                                             </span>
                                         </div>
-                                        <span class="font-extrabold tabular-nums text-red-600 dark:text-red-400">${{ number_format((float) $package->price, 2) }}</span>
+                                        <span class="font-extrabold tabular-nums {{ $theme->accent() }}">${{ number_format((float) $package->price, 2) }}</span>
                                     </div>
                                 @endforeach
                             </div>
@@ -431,17 +431,17 @@
                     <div class="grid gap-4 rounded-3xl border border-zinc-200 bg-white p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
                         <flux:heading size="lg" class="text-zinc-800 dark:text-zinc-100">¿Cómo participar?</flux:heading>
                         <ol class="grid gap-3 text-sm text-zinc-600 dark:text-zinc-400">
-                            <li class="flex gap-3"><span class="font-extrabold text-red-600">1.</span> Selecciona uno o varios números disponibles.</li>
-                            <li class="flex gap-3"><span class="font-extrabold text-red-600">2.</span> Captura tu nombre, dirección, teléfono y estado.</li>
-                            <li class="flex gap-3"><span class="font-extrabold text-red-600">3.</span> Deposita el total en una de nuestras cuentas bancarias.</li>
-                            <li class="flex gap-3"><span class="font-extrabold text-red-600">4.</span> Sube la imagen de tu comprobante y confirma.</li>
+                            <li class="flex gap-3"><span class="font-extrabold {{ $theme->accent() }}">1.</span> Selecciona uno o varios números disponibles.</li>
+                            <li class="flex gap-3"><span class="font-extrabold {{ $theme->accent() }}">2.</span> Captura tu nombre, dirección, teléfono y estado.</li>
+                            <li class="flex gap-3"><span class="font-extrabold {{ $theme->accent() }}">3.</span> Deposita el total en una de nuestras cuentas bancarias.</li>
+                            <li class="flex gap-3"><span class="font-extrabold {{ $theme->accent() }}">4.</span> Sube la imagen de tu comprobante y confirma.</li>
                         </ol>
 
                         @if ($bankAccounts->isNotEmpty())
                             <button
                                 type="button"
                                 wire:click="openBankAccounts"
-                                class="inline-flex w-full items-center justify-center gap-2 rounded-full bg-red-50 px-4 py-2.5 text-sm font-bold text-red-700 ring-1 ring-inset ring-red-200 transition hover:bg-red-100 dark:bg-red-950 dark:text-red-200 dark:ring-red-800 dark:hover:bg-red-900"
+                                class="inline-flex w-full items-center justify-center gap-2 rounded-full {{ $theme->softButton() }} px-4 py-2.5 text-sm font-bold ring-1 ring-inset transition"
                             >
                                 <svg class="size-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5 12 4l9 6.5M4.5 9.75V20h15V9.75M9 20v-5.25h6V20"/></svg>
                                 Ver cuentas bancarias
@@ -462,7 +462,7 @@
         <section id="premios" class="grid gap-5">
             <div class="flex flex-wrap items-end justify-between gap-3">
                 <div class="grid gap-1">
-                    <p class="text-xs font-bold uppercase tracking-[0.22em] text-red-600 dark:text-red-400">Premios</p>
+                    <p class="text-xs font-bold uppercase tracking-[0.22em] {{ $theme->accent() }}">Premios</p>
                     <flux:heading size="2xl" class="text-zinc-800 dark:text-zinc-100">Lo que puedes ganar</flux:heading>
                 </div>
                 <p class="max-w-xl text-sm text-zinc-500 dark:text-zinc-400">{{ $selectedRaffle->prize }}</p>
@@ -486,7 +486,7 @@
                 </div>
             @else
                 <div class="grid items-center gap-4 rounded-3xl border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900 sm:grid-cols-[auto_minmax(0,1fr)] sm:p-8">
-                    <span class="grid size-16 place-items-center rounded-2xl bg-gradient-to-br from-red-600 to-rose-600 text-white shadow-lg shadow-red-600/25">
+                    <span class="grid size-16 place-items-center rounded-2xl bg-gradient-to-br {{ $theme->iconBox() }} text-white shadow-lg">
                         <svg class="size-8" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 18.75h-9m9 0a3 3 0 013 3h-15a3 3 0 013-3m9 0v-3.375c0-.621-.503-1.125-1.125-1.125h-.871M7.5 18.75v-3.375c0-.621.504-1.125 1.125-1.125h.872m5.007 0H9.497m5.007 0a7.454 7.454 0 01-.982-3.172M9.497 14.25a7.454 7.454 0 00.981-3.172M5.25 4.236c-.982.143-1.954.317-2.916.52A6.003 6.003 0 007.73 9.728M5.25 4.236V4.5c0 2.108.966 3.99 2.48 5.228M5.25 4.236V2.721C7.456 2.41 9.71 2.25 12 2.25c2.291 0 4.545.16 6.75.47v1.516M7.73 9.728a6.726 6.726 0 002.748 1.35m8.272-6.842V4.5c0 2.108-.966 3.99-2.48 5.228m2.48-5.492a46.32 46.32 0 012.916.52 6.003 6.003 0 01-5.395 4.972m0 0a6.726 6.726 0 01-2.749 1.35m0 0a6.772 6.772 0 01-3.044 0"/></svg>
                     </span>
                     <div class="grid gap-1">
@@ -500,13 +500,13 @@
 
         <section id="como-participar" class="grid gap-5">
             <div class="grid gap-1">
-                <p class="text-xs font-bold uppercase tracking-[0.22em] text-red-600 dark:text-red-400">En cuatro pasos</p>
+                <p class="text-xs font-bold uppercase tracking-[0.22em] {{ $theme->accent() }}">En cuatro pasos</p>
                 <flux:heading size="2xl" class="text-zinc-800 dark:text-zinc-100">¿Cómo participar?</flux:heading>
             </div>
 
             <div class="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
                 <div class="grid content-start gap-3 rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
-                    <span class="grid size-10 place-items-center rounded-xl bg-red-50 text-red-600 ring-1 ring-inset ring-red-100 dark:bg-red-950 dark:text-red-300 dark:ring-red-900">
+                    <span class="grid size-10 place-items-center rounded-xl {{ $theme->softIcon() }} ring-1 ring-inset">
                         <svg class="size-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6.75A1.75 1.75 0 0 1 5.75 5h12.5A1.75 1.75 0 0 1 20 6.75v10.5A1.75 1.75 0 0 1 18.25 19H5.75A1.75 1.75 0 0 1 4 17.25V6.75Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M8 9h8M8 12h8M8 15h4"/></svg>
                     </span>
                     <div class="grid gap-1">
@@ -516,7 +516,7 @@
                 </div>
 
                 <div class="grid content-start gap-3 rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
-                    <span class="grid size-10 place-items-center rounded-xl bg-red-50 text-red-600 ring-1 ring-inset ring-red-100 dark:bg-red-950 dark:text-red-300 dark:ring-red-900">
+                    <span class="grid size-10 place-items-center rounded-xl {{ $theme->softIcon() }} ring-1 ring-inset">
                         <svg class="size-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg>
                     </span>
                     <div class="grid gap-1">
@@ -526,7 +526,7 @@
                 </div>
 
                 <div class="grid content-start gap-3 rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
-                    <span class="grid size-10 place-items-center rounded-xl bg-red-50 text-red-600 ring-1 ring-inset ring-red-100 dark:bg-red-950 dark:text-red-300 dark:ring-red-900">
+                    <span class="grid size-10 place-items-center rounded-xl {{ $theme->softIcon() }} ring-1 ring-inset">
                         <svg class="size-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8.25A2.25 2.25 0 0 1 5.25 6h13.5A2.25 2.25 0 0 1 21 8.25v7.5A2.25 2.25 0 0 1 18.75 18H5.25A2.25 2.25 0 0 1 3 15.75v-7.5Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5h18"/></svg>
                     </span>
                     <div class="grid gap-1">
@@ -536,7 +536,7 @@
                 </div>
 
                 <div class="grid content-start gap-3 rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
-                    <span class="grid size-10 place-items-center rounded-xl bg-red-50 text-red-600 ring-1 ring-inset ring-red-100 dark:bg-red-950 dark:text-red-300 dark:ring-red-900">
+                    <span class="grid size-10 place-items-center rounded-xl {{ $theme->softIcon() }} ring-1 ring-inset">
                         <svg class="size-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 16.5V4.5m0 12 4.5-4.5M12 16.5 7.5 12"/><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5h15"/></svg>
                     </span>
                     <div class="grid gap-1">
@@ -550,7 +550,7 @@
         @if ($canBuyTickets && $bankAccounts->isNotEmpty())
             <section id="pagos" class="grid gap-5">
                 <div class="grid gap-1">
-                    <p class="text-xs font-bold uppercase tracking-[0.22em] text-red-600 dark:text-red-400">Pagos</p>
+                    <p class="text-xs font-bold uppercase tracking-[0.22em] {{ $theme->accent() }}">Pagos</p>
                     <flux:heading size="2xl" class="text-zinc-800 dark:text-zinc-100">Cuentas bancarias</flux:heading>
                     <p class="text-sm text-zinc-500 dark:text-zinc-400">Deposita o transfiere el total de tu compra a cualquiera de estas cuentas.</p>
                 </div>
@@ -563,7 +563,7 @@
                                     <span class="text-sm font-extrabold text-zinc-800 dark:text-zinc-100">{{ $bankAccount->bank_name }}</span>
                                     <span class="text-xs text-zinc-500 dark:text-zinc-400">{{ $bankAccount->account_holder }}</span>
                                 </div>
-                                <span class="rounded-full bg-red-50 px-2 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-red-700 ring-1 ring-inset ring-red-200 dark:bg-red-950 dark:text-red-200 dark:ring-red-800">Activa</span>
+                                <span class="rounded-full {{ $theme->softBadge() }} px-2 py-1 text-[10px] font-bold uppercase tracking-[0.12em] ring-1 ring-inset">Activa</span>
                             </div>
 
                             <dl class="grid gap-2 text-xs">
@@ -596,7 +596,7 @@
 
         <section id="preguntas" class="grid gap-5">
             <div class="grid gap-1">
-                <p class="text-xs font-bold uppercase tracking-[0.22em] text-red-600 dark:text-red-400">Dudas frecuentes</p>
+                <p class="text-xs font-bold uppercase tracking-[0.22em] {{ $theme->accent() }}">Dudas frecuentes</p>
                 <flux:heading size="2xl" class="text-zinc-800 dark:text-zinc-100">Preguntas frecuentes</flux:heading>
             </div>
 
@@ -665,7 +665,7 @@
 
         <section id="contacto" class="grid items-center gap-5 rounded-3xl border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900 sm:grid-cols-[1.3fr_0.7fr] sm:p-8">
             <div class="grid gap-2">
-                <p class="text-xs font-bold uppercase tracking-[0.22em] text-red-600 dark:text-red-400">Contacto</p>
+                <p class="text-xs font-bold uppercase tracking-[0.22em] {{ $theme->accent() }}">Contacto</p>
                 <flux:heading size="2xl" class="text-zinc-800 dark:text-zinc-100">¿Tienes dudas?</flux:heading>
                 <p class="max-w-xl text-sm leading-relaxed text-zinc-500 dark:text-zinc-400">
                     Consulta nuestros avisos legales o comunícate con el organizador del sorteo. Publicamos el número ganador en esta misma página cuando el resultado está listo.
@@ -770,7 +770,7 @@
             </div>
             <div class="flex items-center justify-between gap-3">
                 <span class="text-zinc-500 dark:text-zinc-400">Total a pagar</span>
-                <span class="text-base font-extrabold text-red-600 dark:text-red-400">${{ number_format($total, 2) }} MXN</span>
+                <span class="text-base font-extrabold {{ $theme->accent() }}">${{ number_format($total, 2) }} MXN</span>
             </div>
         </div>
 
@@ -818,7 +818,7 @@
             <flux:button wire:click="closeCheckout" variant="outline" class="rounded-full px-4 py-2 text-sm font-semibold text-zinc-600 dark:text-zinc-300">
                 Cancelar
             </flux:button>
-            <flux:button wire:click="purchase" class="rounded-full bg-gradient-to-r from-red-600 to-rose-600 px-6 py-2 text-sm font-extrabold text-white shadow-sm shadow-red-600/25 hover:from-red-700 hover:to-rose-700">
+            <flux:button wire:click="purchase" class="rounded-full bg-gradient-to-r {{ $theme->cta() }} px-6 py-2 text-sm font-extrabold text-white shadow-sm">
                 Continuar con la compra
             </flux:button>
         </div>

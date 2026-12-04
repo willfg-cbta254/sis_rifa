@@ -97,6 +97,23 @@
                     <flux:error name="isActive" />
                 </flux:field>
 
+                <flux:field>
+                    <flux:label>Color de la publicación</flux:label>
+                    <div class="grid grid-cols-2 gap-2">
+                        @foreach ($themes as $theme)
+                            <label
+                                wire:key="theme-option-{{ $theme->value }}"
+                                class="flex cursor-pointer items-center gap-2 rounded-xl border px-3 py-2 text-sm font-semibold transition {{ $themeColor === $theme->value ? 'border-zinc-900 bg-zinc-50 text-zinc-900 dark:border-white dark:bg-zinc-800 dark:text-white' : 'border-zinc-200 text-zinc-600 hover:border-zinc-300 dark:border-zinc-700 dark:text-zinc-300 dark:hover:border-zinc-600' }}"
+                            >
+                                <input type="radio" wire:model.live="themeColor" value="{{ $theme->value }}" class="sr-only">
+                                <span class="size-5 shrink-0 rounded-full bg-gradient-to-br {{ $theme->swatch() }}"></span>
+                                <span>{{ $theme->label() }}</span>
+                            </label>
+                        @endforeach
+                    </div>
+                    <flux:error name="themeColor" />
+                </flux:field>
+
                 <div class="flex gap-2">
                     <flux:button type="submit" variant="primary" wire:loading.attr="disabled">
                         {{ $editingRaffleId === null ? 'Crear rifa' : 'Guardar cambios' }}
@@ -127,7 +144,12 @@
                     <flux:table.rows>
                         @forelse ($raffles as $raffle)
                             <flux:table.row wire:key="raffle-{{ $raffle->id }}">
-                                <flux:table.cell variant="strong">{{ $raffle->name }}</flux:table.cell>
+                                <flux:table.cell variant="strong">
+                                    <span class="flex items-center gap-2">
+                                        <span class="size-2.5 shrink-0 rounded-full bg-gradient-to-br {{ $raffle->theme()->swatch() }}" aria-hidden="true"></span>
+                                        {{ $raffle->name }}
+                                    </span>
+                                </flux:table.cell>
                                 <flux:table.cell class="whitespace-nowrap">{{ $raffle->draw_date->format('d/m/Y') }}</flux:table.cell>
                                 <flux:table.cell>{{ $raffle->prize }}</flux:table.cell>
                                 <flux:table.cell class="whitespace-nowrap">${{ number_format((float) $raffle->ticket_price, 2) }}</flux:table.cell>

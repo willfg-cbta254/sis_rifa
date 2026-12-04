@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\RaffleTheme;
 use Database\Factories\RaffleFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Scope;
@@ -21,6 +22,7 @@ use Illuminate\Support\Carbon;
  * @property string $ticket_price
  * @property int $ticket_count
  * @property bool $is_active
+ * @property string $theme_color
  * @property string|null $winning_number
  * @property Carbon|null $winner_published_at
  * @property Carbon|null $created_at
@@ -28,7 +30,7 @@ use Illuminate\Support\Carbon;
  * @property-read Collection<int, Ticket> $tickets
  * @property-read Collection<int, TicketPackage> $ticketPackages
  */
-#[Fillable(['name', 'draw_date', 'prize', 'prize_images', 'ticket_price', 'ticket_count', 'is_active', 'winning_number', 'winner_published_at'])]
+#[Fillable(['name', 'draw_date', 'prize', 'prize_images', 'ticket_price', 'ticket_count', 'is_active', 'theme_color', 'winning_number', 'winner_published_at'])]
 class Raffle extends Model
 {
     /** @use HasFactory<RaffleFactory> */
@@ -48,6 +50,11 @@ class Raffle extends Model
             'is_active' => 'boolean',
             'winner_published_at' => 'datetime',
         ];
+    }
+
+    public function theme(): RaffleTheme
+    {
+        return RaffleTheme::tryFrom($this->theme_color) ?? RaffleTheme::Red;
     }
 
     #[Scope]

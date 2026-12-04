@@ -207,6 +207,18 @@ it('renders the active raffle when it has prize images configured', function () 
         ->assertSee('00002');
 });
 
+it('renders the theme color selected for the raffle', function () {
+    Raffle::factory()->create([
+        'theme_color' => 'emerald',
+        'is_active' => true,
+    ]);
+
+    Livewire::test(TicketShop::class)
+        ->assertStatus(200)
+        ->assertSee('from-emerald-700')
+        ->assertSee('to-teal-600');
+});
+
 it('shows the sold ticket progress and countdown in the raffle hero', function () {
     $raffle = Raffle::factory()->create([
         'ticket_count' => 4,

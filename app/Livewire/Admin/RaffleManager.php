@@ -5,6 +5,7 @@ namespace App\Livewire\Admin;
 use App\Actions\SyncRaffleTickets;
 use App\Models\Raffle;
 use App\Models\TicketPackage;
+use App\RaffleTheme;
 use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\DB;
@@ -40,6 +41,8 @@ class RaffleManager extends Component
     public int $ticketCount = 100;
 
     public bool $isActive = false;
+
+    public string $themeColor = 'red';
 
     public bool $showPackagesModal = false;
 
@@ -99,6 +102,7 @@ class RaffleManager extends Component
                 'ticket_price' => $validated['ticketPrice'],
                 'ticket_count' => $validated['ticketCount'],
                 'is_active' => $validated['isActive'],
+                'theme_color' => $validated['themeColor'],
             ];
 
             DB::transaction(function () use ($data): void {
@@ -140,6 +144,7 @@ class RaffleManager extends Component
         $this->ticketPrice = (string) $raffle->ticket_price;
         $this->ticketCount = $raffle->ticket_count;
         $this->isActive = $raffle->is_active;
+        $this->themeColor = $raffle->theme()->value;
         $this->prizeImages = [];
         $this->existingPrizeImages = $raffle->prize_images ?? [];
         $this->removedPrizeImages = [];
@@ -444,6 +449,7 @@ class RaffleManager extends Component
             'winnerTicket' => $winnerTicket,
             'existingPrizeImagePreviews' => $existingPrizeImagePreviews,
             'uploadedPrizeImagePreviews' => $uploadedPrizeImagePreviews,
+            'themes' => RaffleTheme::cases(),
         ]);
     }
 
@@ -461,6 +467,7 @@ class RaffleManager extends Component
             'ticketPrice' => ['required', 'numeric', 'min:1', 'max:999999.99'],
             'ticketCount' => ['required', 'integer', 'min:1', 'max:99999'],
             'isActive' => ['boolean'],
+            'themeColor' => ['required', Rule::enum(RaffleTheme::class)],
         ];
     }
 
@@ -481,6 +488,8 @@ class RaffleManager extends Component
             'prizeImages.*.max' => 'Cada imagen debe pesar menos de 2 MB.',
             'ticketPrice.required' => 'Ingresa el costo del boleto.',
             'ticketCount.required' => 'Ingresa cuántos boletos se venderán.',
+            'themeColor.required' => 'Selecciona el color de la publicación.',
+            'themeColor.enum' => 'Selecciona un color de publicación válido.',
         ];
     }
 
@@ -507,6 +516,7 @@ class RaffleManager extends Component
         $this->ticketPrice = '100.00';
         $this->ticketCount = 100;
         $this->isActive = false;
+        $this->themeColor = RaffleTheme::Red->value;
         $this->resetErrorBag();
     }
 }

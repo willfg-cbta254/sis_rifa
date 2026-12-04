@@ -11,6 +11,7 @@ use App\Models\Raffle;
 use App\Models\Ticket;
 use App\Models\TicketPackage;
 use App\PaymentMethod;
+use App\RaffleTheme;
 use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\Storage;
@@ -519,6 +520,7 @@ class TicketShop extends Component
         return view('livewire.ticket-shop', [
             'raffles' => $raffles,
             'selectedRaffle' => $selectedRaffle,
+            'theme' => $selectedRaffle?->theme() ?? RaffleTheme::Red,
             'prizeImages' => $prizeImages,
             'winner' => $winner,
             'canBuyTickets' => $canBuyTickets,

@@ -24,6 +24,7 @@ it('creates a raffle with five-digit tickets', function () {
             'ticketPrice' => '120.00',
             'ticketCount' => 5,
             'isActive' => true,
+            'themeColor' => 'blue',
         ])
         ->call('save')
         ->assertSet('name', '');
@@ -35,6 +36,7 @@ it('creates a raffle with five-digit tickets', function () {
         'name' => 'Sorteo de prueba',
         'ticket_count' => 5,
         'is_active' => 1,
+        'theme_color' => 'blue',
     ]);
 
     expect($raffle->draw_date->toDateString())->toBe('2026-12-01');
@@ -48,6 +50,31 @@ it('creates a raffle with five-digit tickets', function () {
         'raffle_id' => $raffle->id,
         'number' => '00005',
     ]);
+});
+
+it('updates the theme color of a raffle', function () {
+    $admin = User::factory()->admin()->create();
+    $raffle = Raffle::factory()->create(['theme_color' => 'red']);
+
+    Livewire::actingAs($admin)
+        ->test(RaffleManager::class)
+        ->call('edit', $raffle->id)
+        ->assertSet('themeColor', 'red')
+        ->set('themeColor', 'emerald')
+        ->call('save')
+        ->assertHasNoErrors();
+
+    expect($raffle->fresh()->theme()->value)->toBe('emerald');
+});
+
+it('rejects an invalid theme color', function () {
+    $admin = User::factory()->admin()->create();
+
+    Livewire::actingAs($admin)
+        ->test(RaffleManager::class)
+        ->set('themeColor', 'rainbow')
+        ->call('save')
+        ->assertHasErrors(['themeColor']);
 });
 
 it('activates an inactive raffle and prepares its tickets', function () {
