@@ -58,9 +58,9 @@
                 <div class="mx-auto grid w-full max-w-7xl gap-8 px-4 py-10 sm:px-6 lg:grid-cols-[1.4fr_0.8fr_0.8fr] lg:px-8">
                     <div class="grid content-start gap-4">
                         <div class="flex items-center gap-3">
-                            <span class="grid size-10 place-items-center rounded-2xl bg-gradient-to-br from-red-600 to-rose-600 text-sm font-black tracking-tight text-white">SP</span>
+                            <span class="grid size-10 place-items-center rounded-2xl bg-gradient-to-br from-red-600 to-rose-600 text-sm font-black tracking-tight text-white">LCR</span>
                             <div class="grid leading-tight">
-                                <span class="text-base font-extrabold tracking-tight">Sorteos Pérez</span>
+                                <span class="text-base font-extrabold tracking-tight">La Cuarta Rifa</span>
                                 <span class="text-[11px] font-semibold uppercase tracking-[0.18em] text-zinc-500 dark:text-zinc-400">Boletos en línea</span>
                             </div>
                         </div>
@@ -89,7 +89,7 @@
 
                 <div class="border-t border-zinc-200 dark:border-zinc-800">
                     <div class="mx-auto flex w-full max-w-7xl flex-col gap-2 px-4 py-5 text-xs text-zinc-500 dark:text-zinc-400 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
-                        <p>&copy; {{ date('Y') }} Sorteos Pérez. Todos los derechos reservados.</p>
+                        <p>&copy; {{ date('Y') }} La Cuarta Rifa. Todos los derechos reservados.</p>
                         <p>Los premios y el cumplimiento de cada sorteo son responsabilidad de quien lo organiza.</p>
                     </div>
                 </div>
