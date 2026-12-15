@@ -68,6 +68,45 @@ it('searches a ticket using its full zero-padded number', function () {
         ->assertDontSee('00008');
 });
 
+it('shows a modal when searching for a sold ticket number', function () {
+    $raffle = Raffle::factory()->create(['ticket_count' => 20]);
+    app(SyncRaffleTickets::class)->handle($raffle);
+
+    $ticket = $raffle->tickets()->where('number', '00007')->firstOrFail();
+
+    app(PurchaseTicket::class)->handle(
+        $raffle,
+        $ticket,
+        [
+            'full_name' => 'Comprador Existente',
+            'address' => 'Calle Uno 1',
+            'phone' => '5511111111',
+            'state' => CustomerState::Jalisco->value,
+        ],
+        PaymentMethod::CreditCard,
+    );
+
+    Livewire::test(TicketShop::class)
+        ->set('ticketSearch', '7')
+        ->assertSet('showSoldTicketModal', true)
+        ->assertSet('soldTicketNumber', '00007')
+        ->assertSee('Este boleto ya fue vendido')
+        ->assertSee('00007')
+        ->call('closeSoldTicketModal')
+        ->assertSet('showSoldTicketModal', false)
+        ->assertSet('soldTicketNumber', '');
+});
+
+it('does not show the sold ticket modal when searching for an available ticket', function () {
+    $raffle = Raffle::factory()->create(['ticket_count' => 20]);
+    app(SyncRaffleTickets::class)->handle($raffle);
+
+    Livewire::test(TicketShop::class)
+        ->set('ticketSearch', '7')
+        ->assertSet('showSoldTicketModal', false)
+        ->assertSet('soldTicketNumber', '');
+});
+
 it('shows a message when no ticket matches the search', function () {
     $raffle = Raffle::factory()->create(['ticket_count' => 20]);
     app(SyncRaffleTickets::class)->handle($raffle);

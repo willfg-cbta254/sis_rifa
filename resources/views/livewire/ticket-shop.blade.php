@@ -709,6 +709,25 @@
         </div>
     </flux:modal>
 
+    <flux:modal wire:model="showSoldTicketModal" class="max-w-md">
+        <div class="py-4 text-center">
+            <div class="mx-auto mb-4 flex size-16 items-center justify-center rounded-full bg-amber-100 dark:bg-amber-900/30">
+                <svg class="size-8 text-amber-600 dark:text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v4m0 4h.01M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/>
+                </svg>
+            </div>
+            <flux:heading size="lg" class="mb-2 font-bold text-zinc-800 dark:text-zinc-100">
+                Este boleto ya fue vendido
+            </flux:heading>
+            <flux:text class="text-zinc-600 dark:text-zinc-400">
+                El boleto <strong class="font-mono">{{ $soldTicketNumber }}</strong> ya no está disponible. Elige otro número para continuar.
+            </flux:text>
+            <flux:button wire:click="closeSoldTicketModal" class="mt-6 rounded-full bg-amber-600 px-6 py-2 text-sm font-medium text-white hover:bg-amber-700">
+                Entendido
+            </flux:button>
+        </div>
+    </flux:modal>
+
     <flux:modal wire:model="showBankAccounts" class="max-w-lg">
         <flux:heading size="lg" class="mb-1 font-bold text-zinc-800 dark:text-zinc-100">
             Cuentas bancarias

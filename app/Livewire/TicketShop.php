@@ -47,6 +47,10 @@ class TicketShop extends Component
 
     public string $purchaseSuccessMessage = '';
 
+    public bool $showSoldTicketModal = false;
+
+    public string $soldTicketNumber = '';
+
     public string $ticketSearch = '';
 
     public int $randomTicketQuantity = 1;
@@ -92,6 +96,7 @@ class TicketShop extends Component
 
         $this->selectedTicketIds = [];
         $this->ticketSearch = '';
+        $this->resetSoldTicketModal();
         $this->resetPage();
         $this->paymentReceipt = null;
         $this->closeCheckout();
@@ -100,11 +105,29 @@ class TicketShop extends Component
     public function updatedTicketSearch(): void
     {
         $this->resetPage();
+        $this->resetSoldTicketModal();
+
+        $digits = (string) preg_replace('/\D+/', '', trim($this->ticketSearch));
+
+        if ($digits === '' || strlen($digits) > 5) {
+            return;
+        }
+
+        $ticket = Ticket::query()
+            ->where('raffle_id', $this->selectedRaffleId)
+            ->where('number', $this->normalizeTicketNumber($digits))
+            ->first();
+
+        if ($ticket !== null && $ticket->isSold()) {
+            $this->soldTicketNumber = $ticket->number;
+            $this->showSoldTicketModal = true;
+        }
     }
 
     public function clearTicketSearch(): void
     {
         $this->ticketSearch = '';
+        $this->resetSoldTicketModal();
         $this->resetPage();
     }
 
@@ -293,6 +316,11 @@ class TicketShop extends Component
     {
         $this->showPurchaseSuccess = false;
         $this->purchaseSuccessMessage = '';
+    }
+
+    public function closeSoldTicketModal(): void
+    {
+        $this->resetSoldTicketModal();
     }
 
     public function openBankAccounts(): void
@@ -636,6 +664,12 @@ class TicketShop extends Component
     private function normalizeTicketNumber(string $digits): string
     {
         return str_pad(ltrim($digits, '0') ?: '0', 5, '0', STR_PAD_LEFT);
+    }
+
+    private function resetSoldTicketModal(): void
+    {
+        $this->showSoldTicketModal = false;
+        $this->soldTicketNumber = '';
     }
 
     private function reservationToken(): string
