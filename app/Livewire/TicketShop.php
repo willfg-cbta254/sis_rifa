@@ -321,6 +321,7 @@ class TicketShop extends Component
     public function closeSoldTicketModal(): void
     {
         $this->resetSoldTicketModal();
+        $this->redirectRoute('home');
     }
 
     public function openBankAccounts(): void

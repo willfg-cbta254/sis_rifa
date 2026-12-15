@@ -94,7 +94,8 @@ it('shows a modal when searching for a sold ticket number', function () {
         ->assertSee('00007')
         ->call('closeSoldTicketModal')
         ->assertSet('showSoldTicketModal', false)
-        ->assertSet('soldTicketNumber', '');
+        ->assertSet('soldTicketNumber', '')
+        ->assertRedirect(route('home'));
 });
 
 it('does not show the sold ticket modal when searching for an available ticket', function () {
