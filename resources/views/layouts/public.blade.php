@@ -8,9 +8,9 @@
             <header class="sticky top-0 z-40 border-b border-zinc-200/80 bg-white/90 backdrop-blur dark:border-zinc-800/80 dark:bg-zinc-950/85">
                 <div class="mx-auto flex w-full max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
                     <a href="{{ route('home') }}" wire:navigate class="flex items-center gap-3">
-                        <span class="grid size-10 place-items-center rounded-2xl bg-gradient-to-br from-red-600 to-rose-600 text-sm font-black tracking-tight text-white shadow-md shadow-red-600/25">SP</span>
+                        <span class="grid size-10 place-items-center rounded-2xl bg-gradient-to-br from-red-600 to-rose-600 text-sm font-black tracking-tight text-white shadow-md shadow-red-600/25">LCR</span>
                         <span class="grid leading-tight">
-                            <span class="text-base font-extrabold tracking-tight">Sorteos Pérez</span>
+                            <span class="text-base font-extrabold tracking-tight">La Cuarta Rifa</span>
                             <span class="text-[11px] font-semibold uppercase tracking-[0.18em] text-zinc-500 dark:text-zinc-400">Boletos en línea</span>
                         </span>
                     </a>

@@ -4,13 +4,17 @@
             <flux:heading size="2xl">Aviso de Uso de Datos</flux:heading>
 
             <flux:callout variant="info" icon="building-library" class="mt-4">
-                <flux:callout.text>
-                    En Lotería Pérez, tratamos tus datos personales con el máximo cuidado y de conformidad con la legislación aplicable. A continuación, detallamos el uso específico de la información que nos proporcionas.
+                <flux:callout.text class="space-y-2 text-justify">
+                    En <span class="font-bold">Rifas Entre Amigos “La Cuarta Rifa”</span>, tratamos tus datos personales con el máximo cuidado y de conformidad con la legislación aplicable. A continuación, detallamos el uso específico de la información que nos proporcionas.
                 </flux:callout.text>
             </flux:callout>
 
             <div class="mt-6 space-y-4">
                 <h3 class="mb-3 font-medium text-zinc-700 dark:text-zinc-300">Finalidades del tratamiento</h3>
+                <span class="text-justify">
+                    Los datos personales que rifas entre amigos “la cuarta rifa” obtiene por parte de sus usuarios, clientes, proveedores y/o cualquier persona relacionada con sus actividades,
+                    se encuentran mencionados en la siguiente clasificación:
+                </span>
                 <ul class="list-disc space-y-1 pl-5 text-zinc-600 dark:text-zinc-400">
                     <li><strong>Procesamiento de transacciones:</strong> Para manejar pagos, depósitos y validación de comprobantes.</li>
                     <li><strong>Atención al cliente:</strong> Para responder tus consultas, proporcionar soporte y resolver incidencias.</li>

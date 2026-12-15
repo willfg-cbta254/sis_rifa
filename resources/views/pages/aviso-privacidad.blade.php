@@ -4,8 +4,9 @@
             <flux:heading size="2xl">Aviso de Privacidad</flux:heading>
 
             <flux:callout variant="info" icon="building-library" class="mt-4">
-                <flux:callout.text>
-                    En Lotería Pérez, nos comprometemos a proteger tu privacidad y tus datos personales. Esta página describe cómo recopilamos, usamos y compartimos la información que nos proporcionas cuando interactúas con nuestro sitio web y servicios.
+                <flux:callout.text class="space-y-2 text-justify">
+                    <flux:text class="whitespace-pre-line"><span class="font-bold">Rifas entre amigos “La Cuarta Rifa”</span> se compromete a cumplir con las bases de los sorteos y a hacer cumplir las reglas de los mismos.</flux:text>
+                    <flux:text class="whitespace-pre-line">La información e imágenes publicadas en este sitio han sido proporcionadas por <span class="font-bold">Rifas Entre Amigos “La Cuarta Rifa”</span>; quien es responsable del sitio web, del contenido publicado, de los sorteos y del tratamiento de la información proporcionada o recabada en el mismo.</flux:text>
                 </flux:callout.text>
             </flux:callout>
 
